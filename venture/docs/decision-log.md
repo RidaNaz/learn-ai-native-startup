@@ -1,0 +1,27 @@
+# Decision log
+
+**Who decided** is one of: *Me*, *Rail* (a rule of the academy), *Default I kept* (an academy default), *My AI's suggestion I accepted*. A change of mind is a new dated row, never a rewrite.
+
+| Date | Decision | Options considered | Who decided | Why | Evidence | What would change it |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Build Ledger Desk (working name), bookkeeping and monthly close for small businesses and retailers | Ledger Desk (academy default); a venture of my own | Default I kept | I studied commerce and accounting, and I have built AI agents, so Ledger Desk uses both. I have not seen a shop's books firsthand, so I still have to test the problem. | [Step 00, founder check C](../../step-00-readiness-check/NOTES.md) | Fewer than 3 of 10 shop owners agreeing to a pilot or payment, or finding that they do not see month-end bookkeeping as a problem. |
+| 2026-12-25 | First customer to test: a single-owner general store | Medical store (my first pick, then changed); wholesaler; every small business; general store | My AI's suggestion I accepted | A narrow group that should be easier to find for interviews | Assumption only; no shop seen firsthand | Interviews in steps 11 and 12 pointing to another kind of shop |
+| 2026-12-25 | The five points below, and three unknowns, from the co-founder interview | Options my AI offered for each question, most marked recommended | My AI's suggestion I accepted (the reach route, online then introductions, was my own pick among them) | A starting position to test with real shop owners | None yet; all assumptions | Fewer than 3 of 10 shop owners agreeing to a pilot or payment |
+
+## Co-founder interview, 2026-12-25
+
+**What we agree on**
+
+1. **Problem (assumption):** a general store's records are scattered, so the month is closed late or not fully.
+2. **First customer:** a single-owner general store that works from a paper ledger and receipts (assumption).
+3. **Why me:** commerce studies and experience building AI agents. No firsthand experience of a shop.
+4. **Promise (assumption):** send a receipt or voice note on WhatsApp and get the month-end books ready, saving time.
+5. **Reach and stop rule:** online first, then introductions. If fewer than 3 of 10 interviewed owners agree to a pilot or payment, I change the idea.
+
+**Three biggest unknowns**
+
+1. Will a general store owner pay every month?
+2. Can I reach 10 shop owners? The online route is weak.
+3. Do owners see scattered records as a big enough problem to share their data?
+
+**Where my AI disagreed:** it advised also visiting nearby shops in person, not relying on online messages and introductions.
