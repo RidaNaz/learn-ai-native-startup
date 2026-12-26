@@ -1,5 +1,5 @@
 // One real run. Writes trace.json, and keeps the model's answers so the tests can replay them.
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { runLoop } from "./loop.ts";
 import { callOpenRouter, MODEL, type ModelResponse } from "./model.ts";
 
@@ -17,5 +17,6 @@ const result = await runLoop({
 });
 
 writeFileSync("trace.json", JSON.stringify({ date: new Date().toISOString(), model: MODEL, task, ...result }, null, 2) + "\n");
-writeFileSync("test/fixtures/run.json", JSON.stringify(recorded, null, 2) + "\n");
+// Keep the first recording: the tests expect its answers. Delete the file to record again.
+if (!existsSync("test/fixtures/run.json")) writeFileSync("test/fixtures/run.json", JSON.stringify(recorded, null, 2) + "\n");
 console.log(JSON.stringify(result, null, 2));
