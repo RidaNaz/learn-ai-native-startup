@@ -45,7 +45,7 @@ None found. That means these rules hold, not that the step is right: the review 
 | `.cloudflare/` is not committed | yes |
 | `dist/` (build output) is not committed | yes |
 | Tag step-01-done | not checked: not tagged yet: tag the commit in GitHub Desktop once the step is complete (a gate step only once its evidence from real people is in) |
-| Everything is committed | not checked: 5 changed or new file(s) in the step folder or venture/ not committed yet (review them in GitHub Desktop) |
+| Everything is committed | not checked: 3 changed or new file(s) in the step folder or venture/ not committed yet (review them in GitHub Desktop) |
 
 **Secrets**
 
@@ -72,4 +72,4 @@ None found. That means these rules hold, not that the step is right: the review 
 | `step-01-your-founder-workspace/step-check.md` is unedited | yes |
 
 
-Seal (lets `stepcheck` confirm this report is unedited): 5659e7575505f08a
+Seal (lets `stepcheck` confirm this report is unedited): 61a47093f2f26b63
