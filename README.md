@@ -33,6 +33,27 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 
 > 🏁 **Joining today?** Fork this repo, then follow [Your first day](#your-first-day-from-fork-to-your-first-step): seven short steps from fork to your first committed step, and [the rhythm](#the-rhythm-of-every-step) you repeat in every step after it.
 
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2**, for people who want to start a company. You take your own company from an idea to real customers. You can start here without another bootcamp, but you need real people to interview, and it is harder if you are new to code.
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
+
 ## Three questions, one academy
 
 > [!IMPORTANT]
@@ -579,7 +600,7 @@ Pick the route that fits your goal:
 | 5 | [Build Serverless Ambient AI Workers: Keep the Worker, Change the Model (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers) | Founders after the Academy, or builders after bootcamp 3 and the book's Labs 33 and 34 | Make the Ledger Desk worker ambient: it holds standing duties, acts on its own only where the owner has allowed it, has its own identity, browser and computer, keeps every rule when its model changes, and is benchmarked honestly against the market's reference product | PCSF-F (Domain 9) |
 | 6 | [Build Composable AI Workers: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers) | Graduates of the Academy Part II | Take the ambient worker apart into bricks with contracts you own, run it on a Claude or an open runtime proved with the same golden set, connect it to other workers and to another company's agent over A2A, reach people on WhatsApp, take and make payments through agents, and hand it over to a client | PCSF-P |
 | 7 | [Build Physical AI Workers Ready for the Model Hardware Standard: AI-Native Factories, Robots and Humanoids in 2027 and Beyond (The AI-Native Founders Academy Part IV)](https://github.com/panaversity/learn-physical-ai) | Graduates of the Academy Part III, or robotics, embedded and factory engineers through Step 00b | Give the worker a body: sensors and actuators behind three checks, a driver and reference file in the MHS shape, a small factory line, a site of many devices behind a gateway, and production firmware in Rust | PCPAI-F |
-| 8 | [AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) | Anyone who can read simple code and passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that works around the clock while people approve every change | PCCD-F, then CCNA and SecAI+ |
+| 8 | [AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) | Anyone who can read simple code and passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that works around the clock while people approve every change | PCCD-F, then CCNA and SecAI+ |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. Bootcamps 1 to 7 ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 
