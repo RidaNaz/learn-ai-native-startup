@@ -8,7 +8,7 @@ The rules are a draft. A qualified accountant must confirm them before a custome
 
 `matchBankLine(line, transactions, businessCurrency)`
 
-- `line`: `date` (`YYYY-MM-DD`), `amount` (whole cents; positive is money in, negative is money out), `currency` (three letters), `reference` (optional text)
+- `line`: `date` (`YYYY-MM-DD`), `amount` (whole cents; positive is money in, negative is money out), `currency` (three letters), `reference` (optional text; may be `null`)
 - `transactions`: a list of the same fields, each with an `id`. The caller passes only transactions not matched yet.
 - `businessCurrency`: three letters
 
@@ -20,17 +20,19 @@ One of:
 - `{ status: "no_match" }`
 - `{ status: "needs_review", reason: "several_matches" | "reference_mismatch" | "foreign_currency", candidateIds }`
 
+When a transaction was skipped (rule 7), the answer also has `skippedIds`, in input order. Otherwise it is left out.
+
 ## Rules
 
 1. If the line's currency is not the business currency: `needs_review`, `foreign_currency`, with no candidates. Nothing is converted.
 2. A candidate has the same currency and exactly the same amount, sign included.
 3. Its date is at most 3 calendar days before or after the line's date. Day 3 counts; day 4 does not.
-4. References are compared without capital letters or spaces at either end. An empty reference counts as none.
+4. References are compared without capital letters or spaces at either end. An empty reference or `null` counts as none.
    - If any candidate has the same reference as the line, only those candidates stay.
    - Otherwise, if the line has a reference and any candidate has a different one: `needs_review`, `reference_mismatch`, with the ids of all candidates.
 5. Otherwise, one candidate: `matched`. None: `no_match`. Two or more: `needs_review`, `several_matches`, with their ids in input order. Never pick the closest date.
 6. Transactions are never added together.
-7. Invalid input throws an error: a date that doesn't exist, an amount that is zero or not a whole number, or a currency that is not three letters.
+7. An entry is invalid if its date doesn't exist, its amount is zero or not a whole number, its currency is not three letters, or its reference is neither text nor `null`. An invalid bank line throws an error, and so does an invalid business currency. An invalid transaction is skipped, and its id is listed in `skippedIds`.
 
 ## Cases
 
@@ -50,6 +52,13 @@ The business currency is USD. The line is dated 2026-03-10 unless said otherwise
 | 10 | -5000 EUR | T1: -5000 EUR | needs_review, foreign_currency, no ids |
 | 11 | -5000 | empty list | no_match |
 | 12 | amount 0 | any | error |
+| 13 | -5000, ref `null` | T1: -5000, ref `null` | matched T1 |
+| 14 | -5000 | T1: -5000; T2: -5000, date 2026-02-30 | matched T1, skippedIds T2 |
+| 15 | -5000, ref `7` (a number, not text) | T1: -5000 | error |
+| 16 | -5000 | T1: -5000, 03-13 (3 days after) | matched T1 |
+| 17 | -5000 | T1: -5000, 03-14 (4 days after) | no_match |
+| 18 | -5000, no reference | T1: -5000, ref `INV-8` | matched T1 |
+| 19 | -5000, ref `INV-7` | T1: -5000, no reference; T2: -5000, ref `INV-8` | needs_review, reference_mismatch, T1 and T2 |
 
 ## Not in scope
 
