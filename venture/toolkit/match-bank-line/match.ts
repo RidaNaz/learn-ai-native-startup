@@ -4,25 +4,36 @@ export type BankLine = {
   date: string; // YYYY-MM-DD
   amount: number; // whole cents; positive is money in, negative is money out
   currency: string; // three letters
-  reference?: string;
+  reference?: string | null;
 };
 
 export type Transaction = BankLine & { id: string };
 
-export type MatchResult =
+type Answer =
   | { status: "matched"; transactionId: string }
   | { status: "no_match" }
   | { status: "needs_review"; reason: "several_matches" | "reference_mismatch" | "foreign_currency"; candidateIds: string[] };
+
+// skippedIds is there only when an invalid transaction was left out.
+export type MatchResult = Answer & { skippedIds?: string[] };
 
 const MAX_DAYS_APART = 3;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export function matchBankLine(line: BankLine, transactions: Transaction[], businessCurrency: string): MatchResult {
-  // Rule 7: refuse invalid input before deciding anything.
-  checkCurrency(businessCurrency);
-  checkEntry(line);
-  transactions.forEach(checkEntry);
+  // Rule 7: an invalid bank line stops the call; an invalid transaction is skipped and reported.
+  if (!isCurrency(businessCurrency)) throw new Error(`Business currency must be three letters: ${businessCurrency}`);
+  const problem = problemWith(line);
+  if (problem) throw new Error(problem);
 
+  const valid = transactions.filter((transaction) => !problemWith(transaction));
+  const skippedIds = transactions.filter((transaction) => problemWith(transaction)).map((transaction) => transaction.id);
+
+  const answer = findMatch(line, valid, businessCurrency);
+  return skippedIds.length > 0 ? { ...answer, skippedIds } : answer;
+}
+
+function findMatch(line: BankLine, transactions: Transaction[], businessCurrency: string): Answer {
   // Rule 1: nothing is converted, so a person looks at it.
   if (line.currency !== businessCurrency) return review("foreign_currency", []);
 
@@ -46,19 +57,20 @@ export function matchBankLine(line: BankLine, transactions: Transaction[], busin
 }
 
 // Rule 5: one candidate is a match; with two or more it never picks.
-function decide(candidates: Transaction[]): MatchResult {
+function decide(candidates: Transaction[]): Answer {
   const [first, second] = candidates;
   if (!first) return { status: "no_match" };
   if (!second) return { status: "matched", transactionId: first.id };
   return review("several_matches", candidates);
 }
 
-function review(reason: Extract<MatchResult, { status: "needs_review" }>["reason"], candidates: Transaction[]): MatchResult {
+function review(reason: Extract<Answer, { status: "needs_review" }>["reason"], candidates: Transaction[]): Answer {
   return { status: "needs_review", reason, candidateIds: candidates.map((candidate) => candidate.id) };
 }
 
-function cleanReference(reference = ""): string {
-  return reference.trim().toLowerCase();
+// Both undefined and null mean there is no reference.
+function cleanReference(reference: string | null | undefined): string {
+  return (reference ?? "").trim().toLowerCase();
 }
 
 function daysApart(a: string, b: string): number {
@@ -70,14 +82,16 @@ function toTime(date: string): number {
   return Date.parse(`${date}T00:00:00Z`);
 }
 
-function checkEntry({ date, amount, currency }: BankLine): void {
+// Says what is wrong with an entry, or nothing if it is valid.
+function problemWith({ date, amount, currency, reference }: BankLine): string | undefined {
   const time = toTime(date);
   // Writing the date back out catches one that doesn't exist, such as 2026-02-30.
-  if (Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== date) throw new Error(`Not a real date: ${date}`);
-  if (!Number.isInteger(amount) || amount === 0) throw new Error(`Amount must be whole cents and not zero: ${amount}`);
-  checkCurrency(currency);
+  if (Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== date) return `Not a real date: ${date}`;
+  if (!Number.isInteger(amount) || amount === 0) return `Amount must be whole cents and not zero: ${amount}`;
+  if (!isCurrency(currency)) return `Currency must be three letters: ${currency}`;
+  if (reference != null && typeof reference !== "string") return `Reference must be text: ${reference}`;
 }
 
-function checkCurrency(currency: string): void {
-  if (!/^[a-z]{3}$/i.test(currency)) throw new Error(`Currency must be three letters: ${currency}`);
+function isCurrency(currency: string): boolean {
+  return /^[a-z]{3}$/i.test(currency);
 }

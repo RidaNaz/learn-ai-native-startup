@@ -33,3 +33,12 @@ No. I read every line of `match.ts` and can explain it.
 ## The mistake or gap I caught
 
 `cleanReference(null)` crashes. The default `= ""` only covers a missing reference (`undefined`), and `null` goes on to `.trim()`. A database often sends `null` for an empty field. The whole call then stops with an error, so the other transactions are not checked either. No test covers it, and all 12 tests passed.
+
+## What changed after the review
+
+- `null` counts as no reference (case 13).
+- A bad transaction is skipped, and its id comes back in `skippedIds` (case 14).
+- A `reference` that is a number now gives a clear error on the bank line (case 15). On a transaction, it is skipped like any other bad record.
+- Cases 16 to 19 now test rules that had no test: dates after the bank line, and candidates with and without a reference.
+
+All 19 tests pass and the typecheck is clean.
