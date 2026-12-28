@@ -2,13 +2,13 @@ import { expect, test } from "vitest";
 import { matchBankLine } from "./match.ts";
 
 // A normal bank line or transaction: each test states only what differs.
-function line(fields: { amount?: number; currency?: string; reference?: string } = {}) {
+function line(fields: { amount?: number; currency?: string; reference?: string | null } = {}) {
   return { date: "2026-03-10", amount: -5000, currency: "USD", ...fields };
 }
 
 function tx(
   id: string,
-  fields: { date?: string; amount?: number; currency?: string; reference?: string } = {},
+  fields: { date?: string; amount?: number; currency?: string; reference?: string | null } = {},
 ) {
   return { id, ...line(), ...fields };
 }
@@ -78,4 +78,36 @@ test("case 11: no recorded transactions means no match", () => {
 
 test("case 12: an amount of zero is an error", () => {
   expect(() => run(line({ amount: 0 }), [tx("T1")])).toThrow();
+});
+
+test("case 13: a null reference counts as no reference", () => {
+  expect(run(line({ reference: null }), [tx("T1", { reference: null })])).toEqual(matched("T1"));
+});
+
+test("case 14: a bad transaction is skipped and its id is returned", () => {
+  const transactions = [tx("T1"), tx("T2", { date: "2026-02-30" })];
+  expect(run(line(), transactions)).toEqual({ ...matched("T1"), skippedIds: ["T2"] });
+});
+
+test("case 15: a bank line whose reference is not text is a clear error", () => {
+  expect(() => run(line({ reference: 7 as never }), [tx("T1")])).toThrow(/^Reference must be/);
+});
+
+test("case 16: 3 days after the bank line still matches", () => {
+  expect(run(line(), [tx("T1", { date: "2026-03-13" })])).toEqual(matched("T1"));
+});
+
+test("case 17: 4 days after the bank line does not match", () => {
+  expect(run(line(), [tx("T1", { date: "2026-03-14" })])).toEqual(noMatch);
+});
+
+test("case 18: a line with no reference matches the only candidate, even if that one has a reference", () => {
+  expect(run(line(), [tx("T1", { reference: "INV-8" })])).toEqual(matched("T1"));
+});
+
+test("case 19: with no matching reference, every candidate goes to review", () => {
+  const transactions = [tx("T1"), tx("T2", { reference: "INV-8" })];
+  expect(run(line({ reference: "INV-7" }), transactions)).toEqual(
+    review("reference_mismatch", ["T1", "T2"]),
+  );
 });
