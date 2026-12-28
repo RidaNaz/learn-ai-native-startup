@@ -18,7 +18,7 @@ One of:
 
 - `{ status: "matched", transactionId }`
 - `{ status: "no_match" }`
-- `{ status: "needs_review", reason: "several_matches" | "reference_mismatch" | "foreign_currency", candidateIds }`
+- `{ status: "needs_review", reason: "several_matches" | "reference_mismatch" | "foreign_currency" | "invalid_candidate", candidateIds }`
 
 When a transaction was skipped (rule 7), the answer also has `skippedIds`, in input order. Otherwise it is left out.
 
@@ -33,6 +33,7 @@ When a transaction was skipped (rule 7), the answer also has `skippedIds`, in in
 5. Otherwise, one candidate: `matched`. None: `no_match`. Two or more: `needs_review`, `several_matches`, with their ids in input order. Never pick the closest date.
 6. Transactions are never added together.
 7. An entry is invalid if its date doesn't exist, its amount is zero or not a whole number, its currency is not three letters, or its reference is neither text nor `null`. An invalid bank line throws an error, and so does an invalid business currency. An invalid transaction is skipped, and its id is listed in `skippedIds`.
+8. If a skipped transaction has the same amount as the line, it could be the real one. An answer that would be `matched` or `no_match` becomes `needs_review`, `invalid_candidate`, with the ids of the valid candidates that were left.
 
 ## Cases
 
@@ -53,12 +54,14 @@ The business currency is USD. The line is dated 2026-03-10 unless said otherwise
 | 11 | -5000 | empty list | no_match |
 | 12 | amount 0 | any | error |
 | 13 | -5000, ref `null` | T1: -5000, ref `null` | matched T1 |
-| 14 | -5000 | T1: -5000; T2: -5000, date 2026-02-30 | matched T1, skippedIds T2 |
+| 14 | -5000 | T1: -5000; T2: -5000, date 2026-02-30 | needs_review, invalid_candidate, T1; skippedIds T2 |
 | 15 | -5000, ref `7` (a number, not text) | T1: -5000 | error |
 | 16 | -5000 | T1: -5000, 03-13 (3 days after) | matched T1 |
 | 17 | -5000 | T1: -5000, 03-14 (4 days after) | no_match |
 | 18 | -5000, no reference | T1: -5000, ref `INV-8` | matched T1 |
 | 19 | -5000, ref `INV-7` | T1: -5000, no reference; T2: -5000, ref `INV-8` | needs_review, reference_mismatch, T1 and T2 |
+| 20 | -5000 | T1: -5000; T2: -3000, date 2026-02-30 | matched T1, skippedIds T2 |
+| 21 | -5000 | T1: -5000, date 2026-02-30 | needs_review, invalid_candidate, no ids; skippedIds T1 |
 
 ## Not in scope
 

@@ -84,9 +84,9 @@ test("case 13: a null reference counts as no reference", () => {
   expect(run(line({ reference: null }), [tx("T1", { reference: null })])).toEqual(matched("T1"));
 });
 
-test("case 14: a bad transaction is skipped and its id is returned", () => {
+test("case 14: a skipped transaction with the same amount stops the match", () => {
   const transactions = [tx("T1"), tx("T2", { date: "2026-02-30" })];
-  expect(run(line(), transactions)).toEqual({ ...matched("T1"), skippedIds: ["T2"] });
+  expect(run(line(), transactions)).toEqual({ ...review("invalid_candidate", ["T1"]), skippedIds: ["T2"] });
 });
 
 test("case 15: a bank line whose reference is not text is a clear error", () => {
@@ -110,4 +110,16 @@ test("case 19: with no matching reference, every candidate goes to review", () =
   expect(run(line({ reference: "INV-7" }), transactions)).toEqual(
     review("reference_mismatch", ["T1", "T2"]),
   );
+});
+
+test("case 20: a skipped transaction with another amount does not stop the match", () => {
+  const transactions = [tx("T1"), tx("T2", { amount: -3000, date: "2026-02-30" })];
+  expect(run(line(), transactions)).toEqual({ ...matched("T1"), skippedIds: ["T2"] });
+});
+
+test("case 21: a skipped transaction with the same amount is not reported as no match", () => {
+  expect(run(line(), [tx("T1", { date: "2026-02-30" })])).toEqual({
+    ...review("invalid_candidate", []),
+    skippedIds: ["T1"],
+  });
 });
