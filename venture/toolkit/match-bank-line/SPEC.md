@@ -62,6 +62,10 @@ The business currency is USD. The line is dated 2026-03-10 unless said otherwise
 | 19 | -5000, ref `INV-7` | T1: -5000, no reference; T2: -5000, ref `INV-8` | needs_review, reference_mismatch, T1 and T2 |
 | 20 | -5000 | T1: -5000; T2: -3000, date 2026-02-30 | matched T1, skippedIds T2 |
 | 21 | -5000 | T1: -5000, date 2026-02-30 | needs_review, invalid_candidate, no ids; skippedIds T1 |
+| 22 | -5000, date 2026-02-30 | T1: -5000 | error |
+| 23 | amount -50.5 | T1: -5000 | error |
+| 24 | -5000 `US` | T1: -5000 | error |
+| 25 | -5000, ref ` INV-7 ` (spaces around it) | T1: -5000, ref `INV-7` | matched T1 |
 
 ## Not in scope
 

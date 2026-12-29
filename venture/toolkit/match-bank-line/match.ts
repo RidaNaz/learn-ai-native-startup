@@ -12,7 +12,7 @@ export type Transaction = BankLine & { id: string };
 type Answer =
   | { status: "matched"; transactionId: string }
   | { status: "no_match" }
-  | { status: "needs_review"; reason: "several_matches" | "reference_mismatch" | "foreign_currency"; candidateIds: string[] };
+  | { status: "needs_review"; reason: "several_matches" | "reference_mismatch" | "foreign_currency" | "invalid_candidate"; candidateIds: string[] };
 
 // skippedIds is there only when an invalid transaction was left out.
 export type MatchResult = Answer & { skippedIds?: string[] };
@@ -27,10 +27,17 @@ export function matchBankLine(line: BankLine, transactions: Transaction[], busin
   if (problem) throw new Error(problem);
 
   const valid = transactions.filter((transaction) => !problemWith(transaction));
-  const skippedIds = transactions.filter((transaction) => problemWith(transaction)).map((transaction) => transaction.id);
+  const skipped = transactions.filter((transaction) => problemWith(transaction));
 
   const answer = findMatch(line, valid, businessCurrency);
-  return skippedIds.length > 0 ? { ...answer, skippedIds } : answer;
+  if (skipped.length === 0) return answer;
+  return { ...doubtIfSkipped(answer, line, skipped), skippedIds: skipped.map((transaction) => transaction.id) };
+}
+
+// Rule 8: a skipped transaction with the line's amount could be the real one, so a person decides.
+function doubtIfSkipped(answer: Answer, line: BankLine, skipped: Transaction[]): Answer {
+  if (answer.status === "needs_review" || !skipped.some((transaction) => transaction.amount === line.amount)) return answer;
+  return { status: "needs_review", reason: "invalid_candidate", candidateIds: answer.status === "matched" ? [answer.transactionId] : [] };
 }
 
 function findMatch(line: BankLine, transactions: Transaction[], businessCurrency: string): Answer {

@@ -123,3 +123,19 @@ test("case 21: a skipped transaction with the same amount is not reported as no 
     skippedIds: ["T1"],
   });
 });
+
+test("case 22: a bank line with a date that doesn't exist is an error", () => {
+  expect(() => run({ ...line(), date: "2026-02-30" }, [tx("T1")])).toThrow(/^Not a real date/);
+});
+
+test("case 23: an amount that is not whole cents is an error", () => {
+  expect(() => run(line({ amount: -50.5 }), [tx("T1")])).toThrow(/^Amount must be/);
+});
+
+test("case 24: a currency that is not three letters is an error", () => {
+  expect(() => run(line({ currency: "US" }), [tx("T1")])).toThrow(/^Currency must be/);
+});
+
+test("case 25: spaces around a reference are ignored", () => {
+  expect(run(line({ reference: " INV-7 " }), [tx("T1", { reference: "INV-7" })])).toEqual(matched("T1"));
+});

@@ -1,6 +1,6 @@
 # Review: match.ts
 
-Reviewed against `SPEC.md` on 2026-12-28, with all 12 tests passing and the typecheck clean.
+The checklist below is my review of the first version (commit `d6dad49`), against `SPEC.md` on 2026-12-28, with all 12 tests passing and the typecheck clean.
 
 ## The checklist
 
@@ -37,8 +37,9 @@ No. I read every line of `match.ts` and can explain it.
 ## What changed after the review
 
 - `null` counts as no reference (case 13).
-- A bad transaction is skipped, and its id comes back in `skippedIds` (case 14).
+- A bad transaction is skipped, and its id comes back in `skippedIds` (case 20). If it has the same amount as the bank line, the line goes to review, because the bad record could be the real payment (cases 14 and 21).
 - A `reference` that is a number now gives a clear error on the bank line (case 15). On a transaction, it is skipped like any other bad record.
 - Cases 16 to 19 now test rules that had no test: dates after the bank line, and candidates with and without a reference.
+- Cases 22 to 25 test the rules that were still untested: a bad date, amount or currency on the bank line, and spaces around a reference.
 
-All 19 tests pass and the typecheck is clean.
+All 25 tests pass and the typecheck is clean.
